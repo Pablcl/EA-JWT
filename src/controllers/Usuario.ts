@@ -16,8 +16,13 @@ const createUsuario = async (req: Request, res: Response, next: NextFunction) =>
     }
 };
 
-const readUsuario = async (req: Request, res: Response, next: NextFunction) => {
+const readUsuario = async (req: AuthRequest, res: Response, next: NextFunction) => {
     const usuarioId = req.params.usuarioId;
+
+    if (req.user?.role !== 'admin' && req.user?.id !== usuarioId) {
+        return res.status(403).json({ message: 'No tienes permiso para ver otro usuario' });
+    }
+
 
     try {
         const usuario = await UsuarioService.getUsuario(usuarioId);
@@ -39,10 +44,11 @@ const readAll = async (req: Request, res: Response, next: NextFunction) => {
 const updateUsuario = async (req: AuthRequest, res: Response, next: NextFunction) => {
     const usuarioId = req.params.usuarioId;
 
-    // Protección de recurso: solo puedes actualizarte a ti mismo
-    if (req.user?.id !== usuarioId) {
+    // Protección de recurso: solo puedes actualizarte a ti mismo o el admin
+    if (req.user?.role !== 'admin' && req.user?.id !== usuarioId) {
         return res.status(403).json({ message: 'No tienes permiso para actualizar a otro usuario' });
     }
+
 
     try {
         const updatedUsuario = await UsuarioService.updateUsuario(usuarioId, req.body);
@@ -56,10 +62,11 @@ const updateUsuario = async (req: AuthRequest, res: Response, next: NextFunction
 const deleteUsuario = async (req: AuthRequest, res: Response, next: NextFunction) => {
     const usuarioId = req.params.usuarioId;
 
-    // Protección de recurso: solo puedes borrarte a ti mismo
-    if (req.user?.id !== usuarioId) {
+    // Protección de recurso: solo puedes borrarte a ti mismo o el admin
+    if (req.user?.role !== 'admin' && req.user?.id !== usuarioId) {
         return res.status(403).json({ message: 'No tienes permiso para borrar a otro usuario' });
     }
+
 
     try {
         const usuario = await UsuarioService.deleteUsuario(usuarioId);

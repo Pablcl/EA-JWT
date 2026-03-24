@@ -2,6 +2,9 @@ import express from 'express';
 import controller from '../controllers/Organizacion';
 import { Schemas, ValidateJoi } from '../middleware/Joi';
 
+import { authenticateToken } from '../middleware/auth';
+import { authorizeRoles } from '../middleware/role';
+
 const router = express.Router();
 
 /**
@@ -56,7 +59,7 @@ const router = express.Router();
  *       422:
  *         description: Validación fallida (Joi)
  */
-router.post('/', ValidateJoi(Schemas.organizacion.create), controller.createOrganizacion);
+router.post('/', authenticateToken, authorizeRoles(['admin']), ValidateJoi(Schemas.organizacion.create), controller.createOrganizacion);
 
 /**
  * @openapi
@@ -132,7 +135,7 @@ router.get('/', controller.readAll);
  *       422:
  *         description: Validación fallida (Joi)
  */
-router.put('/:organizacionId', ValidateJoi(Schemas.organizacion.update), controller.updateOrganizacion);
+router.put('/:organizacionId', authenticateToken, authorizeRoles(['admin']), ValidateJoi(Schemas.organizacion.update), controller.updateOrganizacion);
 
 /**
  * @openapi
@@ -153,6 +156,6 @@ router.put('/:organizacionId', ValidateJoi(Schemas.organizacion.update), control
  *       404:
  *         description: No encontrado
  */
-router.delete('/:organizacionId', controller.deleteOrganizacion);
+router.delete('/:organizacionId', authenticateToken, authorizeRoles(['admin']), controller.deleteOrganizacion);
 
 export default router;

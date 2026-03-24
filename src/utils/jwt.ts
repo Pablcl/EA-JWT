@@ -3,8 +3,10 @@ import mongoose from "mongoose";
 import { config } from "../config/config";
 import { IJwtPayload } from "../models/JwtPayload";
 
-export const generateAccessToken = (userId: string, name: string, email: string, organizacion: mongoose.Types.ObjectId | string) => {
-    const payload: IJwtPayload = { id: userId, name, email, organizacion: String(organizacion) };
+
+//Esta función recibe los datos del usuario y genera un token con payload. Luego se firma y clave secreta.
+export const generateAccessToken = (userId: string, name: string, email: string, organizacion: mongoose.Types.ObjectId | string, role: 'user' | 'admin') => {
+    const payload: IJwtPayload = { id: userId, name, email, organizacion: String(organizacion), role };
     return jwt.sign(
         payload,
         config.jwt.accessSecret,
@@ -12,8 +14,9 @@ export const generateAccessToken = (userId: string, name: string, email: string,
     );
 };
 
-export const generateRefreshToken = (userId: string, name: string, email: string, organizacion: mongoose.Types.ObjectId | string) => {
-    const payload: IJwtPayload = { id: userId, name, email, organizacion: String(organizacion) };
+//Esta sirve para generar el refresh token, que es un token que se utiliza para obtener un nuevo access token cuando este expira
+export const generateRefreshToken = (userId: string, name: string, email: string, organizacion: mongoose.Types.ObjectId | string, role: 'user' | 'admin') => {
+    const payload: IJwtPayload = { id: userId, name, email, organizacion: String(organizacion), role };
     return jwt.sign(
         payload,
         config.jwt.refreshSecret,

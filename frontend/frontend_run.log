@@ -1,0 +1,25 @@
+
+> frontend@0.0.0 start
+> ng serve
+
+- Building...
+
+Initial chunk files | Names                 | Raw size
+polyfills.js        | polyfills             | 88.09 kB | 
+main.js             | main                  |  3.60 kB | 
+chunk-X2ZTWJKA.js   | -                     |  2.33 kB | 
+styles.css          | styles                |  1.84 kB | 
+
+                    | Initial total         | 95.86 kB
+
+Lazy chunk files    | Names                 | Raw size
+chunk-YRMCKRI3.js   | register-component    |  7.24 kB | 
+chunk-G7QF72LJ.js   | home-component        |  7.00 kB | 
+chunk-MK65D3S5.js   | login-component       |  5.65 kB | 
+chunk-AA7NKKEC.js   | admin-users-component |  3.25 kB | 
+
+Application bundle generation complete. [1.905 seconds]
+
+Watch mode enabled. Watching for file changes...
+  ➜  Local:   http://localhost:4200/
+  ➜  press h + enter to show help

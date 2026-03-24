@@ -19,5 +19,12 @@ export const routes: Routes = [
       import('./pages/home/home.component').then((m) => m.HomeComponent),
     canActivate: [authGuard]
   },
+  {
+  path: 'admin-users',
+  loadComponent: () =>
+    import('./pages/admin-users/admin-users.component').then((m) => m.AdminUsersComponent),
+  canActivate: [authGuard]
+},
+
   { path: '**', redirectTo: 'login' }
 ];
